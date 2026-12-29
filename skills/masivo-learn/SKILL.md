@@ -99,11 +99,12 @@ People who merge or close PRs are the maintainers, whatever their GitHub label s
 M='login1|login2'   # people who merge PRs, from step 4
 for page in 1 2 3; do
   gh api "repos/$R/pulls/comments?per_page=100&page=$page&sort=created&direction=desc" \
-    --jq '.[] | select(.user.login | test("^('"$M"')$")) | "\(.user.login) \(.path)\n    \(.html_url)\n    \(.body[0:300]|gsub("\\s+";" "))"'
+    --jq '[.[] | select(.user.login | test("^('"$M"')$"))] | group_by([.pull_request_url, .path])[]
+      | "#\(.[0].pull_request_url | split("/") | last) \(.[0].path)", (.[] | "  \(.user.login) r\(.id): \(.body[0:300]|gsub("\\s+";" "))")'
 done
 ```
 
-Group the comments by what they ask for. Ignore PRs closed as duplicate, stale or by their author.
+`#12` with `r345` links to `https://github.com/$R/pull/12#discussion_r345`. Group the comments by what they ask for. Ignore PRs closed as duplicate, stale or by their author.
 
 ## 6. Write the profile
 
