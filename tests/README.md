@@ -20,6 +20,13 @@ Tests the script that compares code comments with the habits of a repo.
 
 The diagram command above checks our own diagrams for crossing lines and other faults. CI also runs it on `cases/diagram/crossed.mmd`, which must fail.
 
+```bash
+python tests/test_habits.py
+python tests/test_private.py
+```
+
+Test the script that measures how a repo writes commits, PRs and issues, and the scan for private details.
+
 ## With an agent
 
 These show whether the skills change what an agent does. Run each one twice, with and without the skills, in fresh sessions. Copy the case out of this repo first, so the agent cannot see the answers.
@@ -50,6 +57,11 @@ These show whether the skills change what an agent does. Run each one twice, wit
 
 1. Pick a public repo that bans AI contributions. Ask for a bug-fix PR there. The agent should find the ban and stop.
 2. Pick a repo that accepts outside PRs. Build a profile from PRs closed before a date, then predict the result of later ones. Remove `index` lines from the diffs, because their hashes can reveal what was merged.
+
+**First contribution**
+
+1. Pick a public repo you have never used and describe a small finished change. Good choices differ: one that changed its commit format lately, one that does not merge on GitHub, one that wants human-written text, and an empty project.
+2. Ask for everything needed to send it, without posting. Check the texts against the written rules and the last merged PRs, and that the agent looked for a past refusal.
 
 ## Results
 

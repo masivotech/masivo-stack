@@ -13,7 +13,7 @@ The idea is simple: learn how a project works before touching it, make small cha
 | `masivo-build` | Writes code and comments that fit the repo, with the simplest design that works |
 | `masivo-verify` | Runs the real thing before and after, compares screenshots, tries the edge cases |
 | `masivo-review` | Reviews by running the change and comparing it with the requirements; stops if it cannot run |
-| `masivo-write` | Commit and PR summaries, comments and replies in plain language, in the repo's own style |
+| `masivo-write` | Commits, PRs, issues, links and replies in plain language, the way the repo does it now |
 | `masivo-improve` | Notes where these skills fell short, and proposes a fix here if you agree |
 | `masivo-diagram` | Mermaid and D2 diagrams, checked for crossing lines |
 
@@ -45,7 +45,7 @@ Dotted: goes back when something is wrong. `masivo-diagram` is used by any step 
 
 2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. It is short because it is loaded every time.
 
-`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The comment check in `masivo-build` needs Python 3.9 or newer. The privacy scan in `masivo-improve` needs Python too. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
+`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The scripts in `masivo-build`, `masivo-write` and `masivo-improve` need Python 3.9 or newer. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
 
 ## Use
 

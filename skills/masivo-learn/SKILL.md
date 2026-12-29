@@ -29,12 +29,13 @@ No GitHub access: use the local files and `git log`, and write "PR history not c
 
 ## 2. Can we contribute at all?
 
-The policy is often not in the repo itself. Check in this order, and stop at a clear ban:
+Check in this order, and stop at a clear ban:
 
 1. Repo files: contributing guide, PR template, `AGENTS.md`, `CLAUDE.md`, any AI policy file, and the README.
 2. The organisation's `.github` repo, and contributing pages those files link to.
 3. Reasons given on recently closed PRs. Open every policy link found there.
 4. PR and issue templates that ask about AI use.
+5. Public repo: a web search for the project's AI policy. It may be a blog post.
 
 ```bash
 gh api "repos/$R/git/trees/HEAD?recursive=1" --jq '.tree[].path' |
@@ -59,7 +60,7 @@ for q in '"AI generated"' 'LLM' 'slop'; do
 done
 ```
 
-One maintainer's comment is not a policy: record it as a condition only if others follow it. Note any linked policy you cannot open.
+One maintainer's comment is not a policy, unless others follow it. Note any linked policy you cannot open.
 
 Record one verdict, with its link and a short quote:
 
@@ -68,7 +69,7 @@ Record one verdict, with its link and a short quote:
 | **Banned** | AI-written contributions are refused | Save a short profile with the verdict and skip steps 3 to 6. Tell the user, and offer only help the policy clearly allows. If it does not say whether AI may explain the code, tell them that too. |
 | **Allowed with conditions** | Disclosure, human-written text, human review, limits | List every condition. They bind `masivo-write`. |
 | **Allowed** | Explicitly fine | Continue. |
-| **Not stated** | Checked all four places, found nothing | Tell the user and let them decide whether to mention AI. |
+| **Not stated** | Checked all five places, found nothing | Tell the user and let them decide whether to mention AI. |
 
 Also stop and report if outside PRs are not accepted, the issue is locked, or a required claim or approval is missing.
 
@@ -78,7 +79,7 @@ Read the CI files, and any shared workflow they call from another repo. They hol
 
 ## 4. What gets merged
 
-Look at about 30 merged PRs that are not backports or bot updates. Judge by outsiders' PRs; maintainers get more leeway.
+Look at about 30 merged PRs that are not backports or bot updates. Judge by outsiders' PRs.
 
 ```bash
 gh pr list -R $R --state merged --search "sort:updated-desc" --limit 60 \
@@ -86,7 +87,7 @@ gh pr list -R $R --state merged --search "sort:updated-desc" --limit 60 \
   --jq '.[] | select((.author.is_bot | not) and (.title | test("backport";"i") | not)) | "#\(.number) +\(.additions)/-\(.deletions) files:\(.changedFiles) by:\(.author.login) merged:\(.mergedBy.login) \(.createdAt[0:10])>\(.mergedAt[0:10]) \(.title)"'
 ```
 
-Read three recent merged outsider PRs in full. Note size, title, commit and description style, tests, changelog, docs, target branch, and time to merge. For code comments, use the script in `masivo-build` on a local copy.
+Read three recent merged outsider PRs in full. Note size, tests, changelog, docs and time to merge. For commits, PRs, issues and links, follow `git.md` in `masivo-write`. For code comments, use the script in `masivo-build`.
 
 ## 5. What gets pushed back
 
@@ -111,6 +112,6 @@ Use [profile-template.md](profile-template.md). Rules for entries:
 - Anything else stays out. Write "no evidence found" instead of guessing.
 - Each entry says what to do.
 - If a document and recent practice disagree, record both and follow the document.
-- About 60 lines at most. Drop what linters already enforce.
+- About 60 lines at most. Drop what linters enforce.
 
-Done when: contributions are banned and the short profile says so with a link; or the AI verdict has a link or lists the four places checked, every command comes from a real file, and every entry has a link or a "hint" label.
+Done when: contributions are banned and the short profile says so with a link; or the AI verdict has a link or lists the five places checked, every command comes from a real file, and every entry has a link or a "hint" label.

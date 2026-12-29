@@ -1,6 +1,6 @@
 ---
 name: masivo-write
-description: Write PR descriptions, commit messages, issues, review comments and replies to reviewers in short, plain, human language. Use for commit and PR summaries and any text that other people will read on GitHub or a similar site.
+description: Write commits, branches, PRs, issues, links, review comments and replies the way the repo does it now, in short, plain, human language. Use before committing, opening or closing a PR or issue, linking them, and for any text that other people will read on GitHub or a similar site.
 ---
 
 # Write to people
@@ -9,26 +9,18 @@ description: Write PR descriptions, commit messages, issues, review comments and
 
 Check the AI policy in the repo profile; run `masivo-learn` if there is none.
 
-- **Human-written text required**: do not draft it. Give the user the facts as notes and let them write it.
+- **Human-written text required**: do not draft what the policy covers. Give the user the facts as notes and let them write it. If it does not mention titles and commit messages, suggest a title and leave the reasons to them.
 - **Disclosure required**: add it in the form the repo asks for.
 - **Not stated**: ask the user once per repo whether to mention AI, and record the answer in the profile. Nobody to ask: keep it as a draft and say this is still open.
 - **Someone asks whether AI was used**: the answer is the truth.
 
 Use the repo's template and fill in every section. Write in the language of the thread.
 
-## Summaries: match the repo first
+## Commits, PRs, issues and links: match the repo first
 
-Before a commit message or PR description, read what this team really writes. Skip bots, and give recent ones and those by regular maintainers more weight.
+Read [git.md](git.md) before the first commit, branch, PR or issue in a repo, and before closing or linking one. It has a script that shows how this repo does it now, what changed lately, and how a PR ends up in the history. It also checks a draft, and holds the defaults for a new project.
 
-```bash
-git log -15 --no-merges --format='--- %an%n%B' -- <the folder you changed> | head -150
-gh pr list -R owner/repo --state merged --limit 25 --json number,author,title,body \
-  --jq '[.[] | select(.author.is_bot | not)] | .[:8][] | "--- #\(.number) \(.author.login): \(.title)\n\(.body | gsub("<!--[\\s\\S]*?-->"; "") | gsub("\\s*\\n"; "\n") | .[0:900])"'
-```
-
-Match the title format, length, sections, tense, how issues are linked, and whether a body is normal at all. If most commits are one line, write one line. A template or written rule beats what you saw. The honesty and AI rules above always apply.
-
-New project: a subject under about 70 characters that says what changes ("Reject empty names"), a body only when the reason is not obvious, and the PR shape below.
+A template or written rule beats a habit. The honesty and AI rules above always apply.
 
 ## Voice
 
