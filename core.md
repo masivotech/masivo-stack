@@ -21,6 +21,7 @@ Two things are never traded away: evidence that the change works, and honesty ab
 
 ## While changing it
 
+- Before writing or fixing code, read `masivo-build`, also for one line.
 - Solve the problem asked. The same fault in nearby code is part of the problem: fix it and say so. Report anything else without fixing it.
 - Read the nearest similar code and match it.
 - Use the simplest design that handles the known cases. A pattern needs a problem that exists today.

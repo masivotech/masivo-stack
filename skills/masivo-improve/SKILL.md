@@ -88,10 +88,11 @@ Fixed there: tell the user to update, and drop the note. Already reported: offer
 
 Replace the user's code with a small made-up example that fails the same way. If it cannot be explained without private details, do not send it.
 
-Scan the draft and any new files, from the user's repo so it knows the names. Add other private words, such as a client name. Use `python` where `python3` is missing or only opens the Microsoft Store:
+Scan the draft and any new files, from the user's repo so it knows the names. Add other private words, such as a client name:
 
 ```bash
-python3 <this skill's folder>/scripts/private.py ~/.masivo-stack/draft.md --word "client name"
+PY=python3; $PY -c "" 2>/dev/null || PY=python   # on Windows, python3 may only open the store
+$PY <this skill's folder>/scripts/private.py ~/.masivo-stack/draft.md --word "client name"
 ```
 
 Remove what it finds, then read it once more yourself.

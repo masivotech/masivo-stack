@@ -5,10 +5,11 @@ Follow the way this repo works now. Measure it once per repo, before the first c
 ## 1. Measure
 
 ```bash
-python3 <this skill's folder>/scripts/habits.py owner/repo
+PY=python3; $PY -c "" 2>/dev/null || PY=python   # on Windows, python3 may only open the store
+$PY <this skill's folder>/scripts/habits.py owner/repo
 ```
 
-Use `python` where `python3` is missing or only opens the Microsoft Store. For a fork, measure the parent. In a large repo, add `--path <folder you change>`. Without GitHub access, leave out the repo to read the local history.
+For a fork, measure the parent. In a large repo, add `--path <folder you change>`. Without GitHub access, leave out the repo to read the local history.
 
 It lists the written rules, then recent habits next to earlier ones, leaving out bots, backports and AI-credited text.
 

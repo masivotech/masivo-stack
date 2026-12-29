@@ -12,10 +12,11 @@ Readers scan first: headings, first sentences and code blocks must make sense al
 ## 1. Whose style
 
 ```bash
-python3 <this skill's folder>/scripts/markdown.py --habits
+PY=python3; $PY -c "" 2>/dev/null || PY=python   # on Windows, python3 may only open the store
+$PY <this skill's folder>/scripts/markdown.py --habits
 ```
 
-Use `python` where `python3` is missing or only opens the Microsoft Store. It shows how this repo writes Markdown. The first one that says something wins:
+It shows how this repo writes Markdown. The first one that says something wins:
 
 1. A linter or formatter setting, or a written docs guide
 2. The file you are editing

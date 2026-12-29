@@ -56,7 +56,7 @@ page = max(page, 1)
 ## 6. Tests
 
 - Test behaviour through the same entry point callers use, so a refactor does not break the test.
-- A bug fix has a test that fails without the fix. Run it both ways.
+- A bug fix has a test that fails without the fix. Run it both ways. If the bug comes and goes, make the test force the bad moment: fake the clock, the delay or the random value.
 - Cover the normal case, the edges that matter, and one failure.
 - Fake only what is slow, random or outside your control.
 

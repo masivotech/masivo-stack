@@ -7,10 +7,9 @@ Decide how to comment before writing the first one. An existing repo decides it 
 Name the file you are about to change or create, from the top folder of the repo:
 
 ```bash
-python3 <this skill's folder>/scripts/comments.py src/orders.py
+PY=python3; $PY -c "" 2>/dev/null || PY=python   # on Windows, python3 may only open the store
+$PY <this skill's folder>/scripts/comments.py src/orders.py
 ```
-
-Use `python` where `python3` is missing or only opens the Microsoft Store.
 
 It compares nearby files, recent commits and the whole repo, and shows real examples to copy, starting with the file itself. If they disagree, follow in this order:
 
