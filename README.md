@@ -1,83 +1,60 @@
 # masivo-stack
 
-Engineering rules and skills for coding agents, from Masivo Technology. They work in any repo and any language.
+Engineering rules and skills for coding agents: learn the repo, make small changes, prove they work, write like a person.
 
-The idea is simple: learn how a project works before touching it, make small changes, prove they work, and write like a person.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img alt="A change moves from learn to plan, build, verify, review and write, then to GitHub after your yes. Review sends problems back to build. Diagram, markdown and improve are used at any step." src="docs/flow.svg">
+</picture>
 
-## Skills
-
-| Skill | What it does |
-|---|---|
-| `masivo-learn` | Finds the repo's real rules: AI policy, commands, what maintainers merge and reject |
-| `masivo-plan` | Splits work into small PRs, each with its own live check |
-| `masivo-build` | Writes code and comments that fit the repo, with the simplest design that works |
-| `masivo-verify` | Runs the real thing before and after, compares screenshots, tries the edge cases |
-| `masivo-review` | Reviews by running the change and comparing it with the requirements; stops if it cannot run |
-| `masivo-write` | Commits, PRs, issues, links and replies in plain language, the way the repo does it now |
-| `masivo-improve` | Notes where these skills fell short, and proposes a fix here if you agree |
-| `masivo-diagram` | Mermaid and D2 diagrams, checked for crossing lines |
-| `masivo-markdown` | Tables, lists, alerts and READMEs that are easy to scan, without restyling existing files |
-
-```mermaid
----
-title: How a change moves through masivo-stack
-config:
-  layout: elk
----
-flowchart LR
-    learn["masivo-learn<br/>finds the repo's rules"] -->|profile| plan["masivo-plan<br/>cuts small tasks"]
-    plan -->|one task| build["masivo-build<br/>writes code and tests"]
-    build -->|diff| check["masivo-verify<br/>masivo-review<br/>prove it, question it"]
-    check -->|proof| write["masivo-write<br/>drafts the PR for you"]
-    check -.->|problems| build
-```
-
-Dotted: goes back when something is wrong. `masivo-diagram` and `masivo-markdown` are used by any step that needs them.
+The skills work in any repo and any language. The repo's own rules always win; the defaults here only fill the gaps.
 
 ## Install
 
-1. Add the skills. This uses the open [`skills`](https://github.com/vercel-labs/skills) installer, which supports Claude Code, Codex, Cursor, Gemini CLI, Copilot and many others:
+1. Add the skills with the open [`skills`](https://github.com/vercel-labs/skills) installer, which supports Claude Code, Codex, Cursor, Gemini CLI, Copilot and others:
 
    ```bash
    npx skills add masivotech/masivo-stack -g
    ```
 
-   Or copy the folders in `skills/` to where your agent looks for skills.
+2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. These short rules are always on and tell the agent when to use each skill.
 
-2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. It is short because it is loaded every time.
+To update, do both steps again.
 
-`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The scripts in `masivo-build`, `masivo-write`, `masivo-markdown` and `masivo-improve` need Python 3.9 or newer. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
+You need:
+
+- **Node**: for the installer and the diagram checker, which also needs Chrome, Chromium or Edge
+- **Python 3.9 or newer**: for the scripts that measure a repo's habits
+- **[GitHub CLI](https://cli.github.com), signed in**: to read a project's PRs and issues
 
 ## Use
 
-Ask in your own words: "learn this repo", "plan this feature", "review PR 41", "draft a reply". The agent picks the skill.
+Ask in your own words. The agent picks the skill.
 
-Repo profiles are kept in `~/.masivo-stack/repos/`, outside your projects, so they never end up in a PR.
+| Skill | Ask, for example | What you get |
+|:--|:--|:--|
+| `masivo-learn` | "Learn this repo" | A short profile of its rules, commands and AI policy |
+| `masivo-plan` | "Plan this feature" | Small PRs, each with its own live check |
+| `masivo-build` | "Build the first task" | Code and comments that fit the repo |
+| `masivo-verify` | "Prove it works" | A real run before and after, with screenshots |
+| `masivo-review` | "Review PR 41" | Findings from running the change, not only reading it |
+| `masivo-write` | "Prepare this for a PR" | Commit, PR, issue or reply the way the repo writes them |
+| `masivo-diagram` | "Draw the login flow" | A Mermaid or D2 diagram, checked for crossing lines |
+| `masivo-markdown` | "Write a README" | Docs and tables that are easy to scan |
+| `masivo-improve` | "Improve the skills" | A private note, or a fix proposed here if you agree |
 
 ## What to expect
 
-- **No blind reviews.** If a change needs a phone, a VM or another system, the agent stops and asks you to set it up. It knows how to use [Twin](https://github.com/ovitrif/twin) for phones and [Petard](https://github.com/guzino/petard) for debugging.
-- **You approve what goes public.** Skills draft PRs and comments. They do not post without your yes.
-- **It is honest about AI.** It stops where a project bans AI contributions, discloses where that is required, and never denies it.
-- **The repo wins.** Project rules replace the defaults here.
-- **No approval is guaranteed.** A profile tells you the rules and habits of a project. In our own test it did not help predict which PRs get merged.
+- **No blind reviews.** If a change needs a phone, a VM or another system, the agent stops and asks you to set it up. It knows [Twin](https://github.com/ovitrif/twin) for phones and [Petard](https://github.com/guzino/petard) for debugging.
+- **You approve what goes public.** Skills draft commits, PRs and comments. They do not post without your yes.
+- **Honest about AI.** The agent stops where a project bans AI contributions, says so where that is required, and never denies it.
+- **Notes stay with you.** Repo profiles, preferences and lessons are kept in `~/.masivo-stack/` on your computer, never in a PR. Nothing is sent in the background.
+- **No promise of approval.** A profile tells you a project's rules and habits. In our own test it did not help predict which PRs get merged.
 
-## How it improves
+## Help
 
-When you correct the agent, or a rule fails, `masivo-improve` keeps a short note in `~/.masivo-stack/` on your computer. A habit of one repo goes to that repo's profile, and your own taste goes to your preferences. A fault in the skills becomes an issue or PR here, but only after it was reproduced or happened twice, a scan for private details, and your yes to the exact text. Nothing is sent in the background.
-
-It depends on the agent noticing, so it will miss some. You can also say "improve the skills" yourself. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Changing it
-
-```bash
-python tests/check.py
-```
-
-That checks structure, links, size and wording. To see whether a rule changes behaviour, run the cases in [tests/README.md](tests/README.md). Remove rules that make no difference.
-
-Language notes so far: TypeScript and JavaScript, Python, Rust, Kotlin, Java, C# and .NET, C. To add a language, add one file in `skills/masivo-build/stacks/` with commands and traps only, and link it from the skill.
+Something went wrong or is missing: [open an issue](https://github.com/masivotech/masivo-stack/issues). To change a rule or add a language, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), Masivo Technology

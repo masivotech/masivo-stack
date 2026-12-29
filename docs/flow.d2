@@ -1,0 +1,46 @@
+vars: {
+  d2-config: {layout-engine: tala; pad: 10}
+  page: "#ffffff"
+  text: "#0f172a"
+  ours: "#eff6ff"
+  ours-line: "#2563eb"
+  help: "#f8fafc"
+  line: "#475569"
+  group-line: "#cbd5e1"
+}
+direction: right
+style.fill: ${page}
+
+classes: {
+  step: {width: 200; height: 80; style: {fill: ${ours}; stroke: ${ours-line}; font-color: ${text}; font-size: 17; border-radius: 6}}
+  helper: {width: 270; height: 80; style: {fill: ${help}; stroke: ${line}; font-color: ${text}; font-size: 17; border-radius: 6}}
+  outside: {width: 200; height: 80; style: {fill: ${page}; stroke: ${line}; font-color: ${text}; font-size: 17; stroke-dash: 4; border-radius: 6}}
+  group: {style: {fill: ${page}; stroke: ${group-line}; font-color: ${text}; font-size: 20; border-radius: 8}}
+}
+(** -> **)[*].style: {stroke: ${line}; font-color: ${text}; font-size: 16}
+
+title: How a change moves through masivo-stack {shape: text; near: top-center; style: {font-size: 24; font-color: ${text}}}
+
+learn: "masivo-learn\nfinds the repo's rules" {class: step; top: 0; left: 0}
+plan: "masivo-plan\ncuts small tasks" {class: step; top: 0; left: 310}
+build: "masivo-build\nwrites code and tests" {class: step; width: 510; top: 0; left: 620}
+
+verify: "masivo-verify\nruns the real thing" {class: step; top: 220; left: 930}
+review: "masivo-review\nquestions the change" {class: step; top: 220; left: 620}
+write: "masivo-write\ndrafts commit and PR" {class: step; top: 220; left: 310}
+github: "GitHub" {class: outside; top: 220; left: 0}
+
+any: "Used at any step" {
+  class: group; top: 360; left: 0; width: 1130; height: 125
+  diagram: "masivo-diagram\ndraws clean diagrams" {class: helper; top: 5; left: 70}
+  markdown: "masivo-markdown\nformats docs and tables" {class: helper; top: 5; left: 390}
+  improve: "masivo-improve\nlearns from corrections" {class: helper; top: 5; left: 710}
+}
+
+learn -> plan: profile
+plan -> build: one task
+build -> verify: change
+verify -> review: proof
+review -> build: problems {style.stroke-dash: 4}
+review -> write: findings
+write -> github: your yes

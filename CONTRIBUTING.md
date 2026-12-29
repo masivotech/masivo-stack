@@ -15,6 +15,22 @@ Open an issue that says what happened, which rule led there, how to make it happ
 - Taste, and habits of one repo, stay out. They belong in the local preferences or the repo profile.
 - Shorten or replace before adding. Rules that no longer help should go.
 
+## Add a language
+
+Add one file in `skills/masivo-build/stacks/` with commands and traps only, and link it from `skills/masivo-build/SKILL.md`. There are notes for TypeScript and JavaScript, Python, Rust, Kotlin, Java, C# and .NET, and C.
+
+## Change the README picture
+
+Edit `docs/flow.d2`. The dark colours are in `docs/flow-dark.d2`. Then make both images again:
+
+```bash
+npx -y @d2lang/d2 docs/flow.d2 docs/flow.svg
+cat docs/flow.d2 docs/flow-dark.d2 > dark.tmp.d2
+npx -y @d2lang/d2 dark.tmp.d2 docs/flow-dark.svg
+rm dark.tmp.d2
+node skills/masivo-diagram/scripts/lines.mjs docs/flow.svg docs/flow-dark.svg
+```
+
 ## Before opening the PR
 
 ```bash
@@ -25,6 +41,6 @@ python tests/test_markdown.py
 python tests/test_private.py
 ```
 
-For diagrams, also run the line checker described in [tests/README.md](tests/README.md).
+To see whether a rule changes what an agent does, run the cases in [tests/README.md](tests/README.md). For diagrams, also run the line checker described in [tests/README.md](tests/README.md).
 
 Maintainers decide what gets merged. Nothing is merged automatically.
