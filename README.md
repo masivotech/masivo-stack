@@ -35,7 +35,7 @@ Dotted: goes back when something is wrong. `masivo-diagram` is used by any step 
 1. Add the skills. This uses the open [`skills`](https://github.com/vercel-labs/skills) installer, which supports Claude Code, Codex, Cursor, Gemini CLI, Copilot and many others:
 
    ```bash
-   npx skills add guzino/masivo-stack -g
+   npx skills add masivotech/masivo-stack -g
    ```
 
    Or copy the folders in `skills/` to where your agent looks for skills.
