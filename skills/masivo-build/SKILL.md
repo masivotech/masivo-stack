@@ -12,7 +12,7 @@ description: Write or change production code, comments and docstrings so they fi
 - The nearest code that does something similar. Its naming, error handling, structure and test style are the default.
 - Search for an existing helper before writing one.
 
-For a language you have notes on, read the matching file: [TypeScript](stacks/typescript.md), [Python](stacks/python.md), [Rust](stacks/rust.md). For any other, take the commands from CI and the style from the code.
+For a language you have notes on, read the matching file: [TypeScript](stacks/typescript.md), [Python](stacks/python.md), [Rust](stacks/rust.md), [Kotlin](stacks/kotlin.md), [Java](stacks/java.md), [C# and .NET](stacks/csharp.md), [C](stacks/c.md). For any other, take the commands from CI and the style from the code.
 
 ## 2. Bugs: reproduce, then find the cause
 

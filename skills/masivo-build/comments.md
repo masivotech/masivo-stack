@@ -68,7 +68,7 @@ Form:
 
 - A full sentence with a capital and a period, in the present tense, on the line above.
 - One or two lines, or three when there are two reasons. Longer means the code or a design note should carry it.
-- Docs start the way the language does: Python "Return the total.", Go "Total returns ...", Rust, Java and TypeScript "Returns the total."
+- Docs start the way the language does: Python "Return the total.", Go "Total returns ...", Rust, Java, Kotlin, C# and TypeScript "Returns the total."
 - `TODO:` only with what is missing and when it can be removed.
 
 Leave out: what the next line does, banners and step numbers, commented-out code, author names and dates, what the code used to be, who asked for it, file names, issue numbers. Link a source only when a reader would otherwise get something wrong, such as a workaround that can go once a bug is fixed.

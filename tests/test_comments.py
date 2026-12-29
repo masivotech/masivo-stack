@@ -52,6 +52,13 @@ class Reading(unittest.TestCase):
         source = "type T struct {\n\t// The limit in bytes.\n\tMax int64\n}\n\n// Interface guards\nvar (\n)\n"
         self.assertEqual([kind for kind, _ in found("a.go", source)], ["doc", "line"])
 
+    def test_other_languages(self):
+        doc = "/** Opens it. */\n"
+        self.assertEqual(comments.read("A.java", doc + "public void open() {}\n").public, [(2, True)])
+        self.assertEqual(comments.read("a.kt", doc + "fun open() {}\n").public, [(2, True)])
+        self.assertEqual(comments.read("a.cs", "/// <summary>Opens it.</summary>\npublic void Open() {}\n").public, [(2, True)])
+        self.assertEqual(found("a.c", "int x; /* Bytes. */\nchar c = '\"'; // Quote.\n"), [("trailing", "Bytes."), ("trailing", "Quote.")])
+
     def test_licences_and_tool_instructions_are_ignored(self):
         self.assertEqual(found("a.go", "// Copyright 2020 X\n//\n// Licensed under Y.\n\npackage a\n"), [])
         self.assertEqual(found("a.ts", "// eslint-disable-next-line no-console\nlog();\n"), [])

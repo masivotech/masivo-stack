@@ -68,7 +68,7 @@ python tests/check.py
 
 That checks structure, links, size and wording. To see whether a rule changes behaviour, run the cases in [tests/README.md](tests/README.md). Remove rules that make no difference.
 
-To add a language, add one file in `skills/masivo-build/stacks/` with commands and traps only, and link it from the skill.
+Language notes so far: TypeScript and JavaScript, Python, Rust, Kotlin, Java, C# and .NET, C. To add a language, add one file in `skills/masivo-build/stacks/` with commands and traps only, and link it from the skill.
 
 ## License
 
