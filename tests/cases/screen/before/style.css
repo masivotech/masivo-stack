@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #111827; }
+header { position: fixed; inset: 0 0 auto; height: 56px; padding: 16px; background: #111827; color: #fff; z-index: 10; }
+main { padding: 80px 16px 16px; }
+.total { font-size: 20px; }
+button { font: inherit; border: 0; cursor: pointer; }
+.primary { padding: 12px 24px; border-radius: 6px; background: #1d4ed8; color: #fff; }

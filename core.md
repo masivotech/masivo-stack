@@ -30,6 +30,7 @@ Two things are never traded away: evidence that the change works, and honesty ab
 
 - Run `masivo-verify`. "Should work" is not a result.
 - Say what was run, what happened, and what was not tested.
+- Never review or approve a change you have not run. If it cannot run here, stop and ask for the setup.
 
 ## Talking to people
 

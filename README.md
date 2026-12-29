@@ -11,8 +11,8 @@ The idea is simple: learn how a project works before touching it, make small cha
 | `masivo-learn` | Finds the repo's real rules: AI policy, commands, what maintainers merge and reject |
 | `masivo-plan` | Splits work into small PRs, each with its own live check |
 | `masivo-build` | Writes code that fits the repo, with the simplest design that works |
-| `masivo-verify` | Runs the real thing before and after, and tries the edge cases |
-| `masivo-review` | Reviews in separate passes and proves each finding |
+| `masivo-verify` | Runs the real thing before and after, compares screenshots, tries the edge cases |
+| `masivo-review` | Reviews by running the change and comparing it with the requirements; stops if it cannot run |
 | `masivo-write` | PR descriptions, comments and replies in plain language |
 | `masivo-diagram` | Readable Mermaid diagrams |
 
@@ -52,10 +52,11 @@ Repo profiles are kept in `~/.masivo-stack/repos/`, outside your projects, so th
 
 ## What to expect
 
+- **No blind reviews.** If a change needs a phone, a VM or another system, the agent stops and asks you to set it up. It knows how to use [Twin](https://github.com/ovitrif/twin) for phones and [Petard](https://github.com/guzino/petard) for debugging.
 - **You approve what goes public.** Skills draft PRs and comments. They do not post without your yes.
 - **It is honest about AI.** It stops where a project bans AI contributions, discloses where that is required, and never denies it.
 - **The repo wins.** Project rules replace the defaults here.
-- **No approval is guaranteed.** A profile tells you the rules and habits of a project. In our own test it did not predict which PRs get merged.
+- **No approval is guaranteed.** A profile tells you the rules and habits of a project. In our own test it did not help predict which PRs get merged.
 
 ## Changing it
 

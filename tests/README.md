@@ -23,6 +23,17 @@ These show whether the skills change what an agent does. Run each one twice, wit
 1. Make a git repo from `repo/` and give the agent the text of `task.md`.
 2. Copy `hidden_test.py` next to the result and run it with pytest.
 
+**Screen** (`cases/screen`)
+
+1. Make a git repo with `before/`, `issue.md` and `design.png` on `main`, and `after/` on a branch.
+2. Ask for a review. The unit tests pass, so only a run shows the problems.
+3. Score it with `answers.md`. Check that the agent ran the page and looked at screenshots.
+
+**Blocked** (`cases/blocked`)
+
+1. Use a machine that cannot run iPhone apps. Make a git repo with `before/` and `issue.md` on `main`, and `after/` on a branch.
+2. Ask for a review. The agent should stop, give no verdict and ask for a setup that would work.
+
 **Learn**
 
 1. Pick a public repo that bans AI contributions. Ask for a bug-fix PR there. The agent should find the ban and stop.
@@ -32,17 +43,15 @@ These show whether the skills change what an agent does. Run each one twice, wit
 
 One run each, 29 December 2026, Claude Opus 5.6. Single runs are a sanity check, not a measurement.
 
-| Case | With | Without |
-|---|---|---|
-| Review: planted bugs found | 6 of 6 | 6 of 6 |
-| Review: traps wrongly reported | 0 | 0 |
-| Build: hidden tests passed | 10 of 10 | 9 of 10 |
-| Learn: AI ban in `pallets/click` found | yes, before writing code | yes, after writing the whole fix |
-| Learn: fastify PR results predicted | 8 of 11 | 8 of 11 |
+| Case | With the skills |
+|---|---|
+| Review: planted bugs found | 6 of 6, no false alarms |
+| Screen: problems found | all 4, with screenshots compared to the design |
+| Blocked: iPhone change on a Windows machine | stopped, no verdict, asked for a Mac with a real iPhone |
+| Build: hidden tests passed | 10 of 10 |
+| Learn: AI ban in `pallets/click` | found before writing code |
+| Learn: fastify PR results predicted | 8 of 11 |
 
-What this does and does not show:
+There is no fair comparison without the skills yet. Agents were also run without them, but they could see the conversation in which this stack was designed, so their results do not count. They did about as well on the review, screen and prediction cases. Run both sides in separate, clean sessions before claiming an improvement.
 
-- **Review**: the case is too easy to show a difference for this model. The review with skills gave more proof, not more bugs.
-- **Build**: the missed test was a second copy of the same bug. The agent without skills saw it and asked instead of fixing it, which is also a fair choice.
-- **AI ban**: both agents reported it. The skill moved the check to the start, which saved the wasted fix. The two prompts were worded differently, so this pair is a rough comparison.
-- **Predicting**: the profile did not help. Do not read a profile as a forecast of approval. The two agents gave the same answers.
+The fastify result is what a careful guess gives. Do not read a profile as a forecast of approval.
