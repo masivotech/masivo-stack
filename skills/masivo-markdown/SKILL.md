@@ -1,6 +1,8 @@
 ---
 name: masivo-markdown
 description: Write clean, readable Markdown - tables, lists, alerts, code blocks, links - and READMEs for new projects, without restyling what a repo already has. Use when creating or editing any .md file, adding a table, writing docs or a README, or formatting a long PR or issue.
+license: MIT
+compatibility: The Markdown script needs Python 3.9+ and git
 ---
 
 # Markdown

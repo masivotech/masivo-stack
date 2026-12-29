@@ -1,6 +1,7 @@
 ---
 name: masivo-plan
 description: Split work into small, separately reviewable tasks or PRs, each with its own live check. Use for a feature, refactor, migration or fix that has several parts, touches several areas, or is too big to review in one sitting.
+license: MIT
 ---
 
 # Plan the work

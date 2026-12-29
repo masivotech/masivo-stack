@@ -1,6 +1,7 @@
 ---
 name: masivo-review
 description: Review a PR, branch or local diff by running it, comparing what happens with the requirements and design, and proving each finding. Stops and asks for a setup when the change cannot be run. Use when asked to review changes, and on your own change before opening a PR.
+license: MIT
 ---
 
 # Review

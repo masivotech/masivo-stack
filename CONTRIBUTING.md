@@ -43,4 +43,10 @@ python tests/test_private.py
 
 To see whether a rule changes what an agent does, run the cases in [tests/README.md](tests/README.md). For diagrams, also run the line checker described in [tests/README.md](tests/README.md).
 
+GitHub also checks every skill against the [Agent Skills specification](https://agentskills.io/specification). To run that yourself, with [pipx](https://pipx.pypa.io):
+
+```bash
+pipx run --spec skills-ref==0.1.1 agentskills validate skills/masivo-write
+```
+
 Maintainers decide what gets merged. Nothing is merged automatically.

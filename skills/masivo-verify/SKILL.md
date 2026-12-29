@@ -1,6 +1,7 @@
 ---
 name: masivo-verify
 description: Prove a change works by running it for real, before and after, comparing screenshots with the design or requirements, and trying the edge cases. Use before saying anything is done, fixed or passing, before opening a PR, and when checking someone else's change.
+license: MIT
 ---
 
 # Verify

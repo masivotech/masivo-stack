@@ -1,6 +1,8 @@
 ---
 name: masivo-learn
 description: Learn a repo's real rules before contributing - its AI policy, written guidelines, what maintainers merge, reject and ask for in review. Use before the first change or PR in any repo without a current profile, or when asked what a project's maintainers want.
+license: MIT
+compatibility: Needs git and the GitHub CLI, signed in, with internet access
 ---
 
 # Learn the repo

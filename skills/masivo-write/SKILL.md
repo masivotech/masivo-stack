@@ -1,6 +1,8 @@
 ---
 name: masivo-write
 description: Write commits, branches, PRs, issues, links, review comments and replies the way the repo does it now, in short, plain, human language. Use before committing, opening or closing a PR or issue, linking them, and for any text that other people will read on GitHub or a similar site.
+license: MIT
+compatibility: The habits script needs Python 3.9+, git and the GitHub CLI, signed in
 ---
 
 # Write to people

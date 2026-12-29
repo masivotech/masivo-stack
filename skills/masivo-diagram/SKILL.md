@@ -1,6 +1,8 @@
 ---
 name: masivo-diagram
 description: Draw a readable diagram of a system, flow, sequence, state or data model, with no crossing lines, in Mermaid or D2. Use when asked for a diagram, or when a PR, plan or doc has a flow that is hard to follow in words.
+license: MIT
+compatibility: The line checker needs Node 18+ and Chrome, Chromium or Edge. D2 images need npx and internet access
 ---
 
 # Diagram

@@ -8,6 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check.py
+      - name: Skills follow the Agent Skills specification
+        run: |
+          pipx install skills-ref==0.1.1
+          for skill in skills/*/; do agentskills validate "$skill"; done
       - run: python3 tests/test_comments.py
       - run: python3 tests/test_private.py
       - run: python3 tests/test_habits.py

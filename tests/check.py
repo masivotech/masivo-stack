@@ -41,7 +41,9 @@ def check_skill(folder):
     # Some parsers read an unquoted colon and space as a nested key.
     if ": " in description:
         problems.append("description contains ': '")
-    if len(text.split()) > SKILL_MAX_WORDS:
+    if meta.get("license") != "MIT":
+        problems.append("needs 'license: MIT', the folder is installed without the LICENSE file")
+    if len(text.split("\n---\n", 1)[-1].split()) > SKILL_MAX_WORDS:
         problems.append(f"over {SKILL_MAX_WORDS} words")
     linked = {(folder / target).resolve() for target in LINK.findall(text)}
     for extra in folder.rglob("*.md"):
