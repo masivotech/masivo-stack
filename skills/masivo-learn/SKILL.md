@@ -59,7 +59,7 @@ for q in '"AI generated"' 'LLM' 'slop'; do
 done
 ```
 
-A maintainer's comment is a position, not a policy: record it as a condition only if others follow it. If a linked policy cannot be opened, say so in the profile.
+One maintainer's comment is not a policy: record it as a condition only if others follow it. Note any linked policy you cannot open.
 
 Record one verdict, with its link and a short quote:
 
@@ -86,7 +86,7 @@ gh pr list -R $R --state merged --search "sort:updated-desc" --limit 60 \
   --jq '.[] | select((.author.is_bot | not) and (.title | test("backport";"i") | not)) | "#\(.number) +\(.additions)/-\(.deletions) files:\(.changedFiles) by:\(.author.login) merged:\(.mergedBy.login) \(.createdAt[0:10])>\(.mergedAt[0:10]) \(.title)"'
 ```
 
-Read three recent merged outsider PRs in full. Note size, title and commit style, tests, changelog, docs, target branch, and time to merge.
+Read three recent merged outsider PRs in full. Note size, title, commit and description style, tests, changelog, docs, target branch, and time to merge. For code comments, use the script in `masivo-build` on a local copy.
 
 ## 5. What gets pushed back
 
@@ -100,7 +100,7 @@ for page in 1 2 3; do
 done
 ```
 
-Group the comments by what they ask for. Ignore PRs closed as duplicate, stale or by their author; they say nothing about taste.
+Group the comments by what they ask for. Ignore PRs closed as duplicate, stale or by their author.
 
 ## 6. Write the profile
 

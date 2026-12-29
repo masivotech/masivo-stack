@@ -12,7 +12,13 @@ Checks structure, links, size and wording. Runs on every push.
 node skills/masivo-diagram/scripts/lines.mjs README.md skills/masivo-diagram/examples.md skills/masivo-diagram/examples/shop.svg
 ```
 
-Checks our own diagrams for crossing lines and other faults. CI also runs it on `cases/diagram/crossed.mmd`, which must fail.
+```bash
+python tests/test_comments.py
+```
+
+Tests the script that compares code comments with the habits of a repo.
+
+The diagram command above checks our own diagrams for crossing lines and other faults. CI also runs it on `cases/diagram/crossed.mmd`, which must fail.
 
 ## With an agent
 

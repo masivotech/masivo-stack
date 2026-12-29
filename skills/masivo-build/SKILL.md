@@ -1,6 +1,6 @@
 ---
 name: masivo-build
-description: Write or change production code so it fits the repo and stays simple. Use when implementing a feature, fixing a bug or refactoring in any language.
+description: Write or change production code, comments and docstrings so they fit the repo and stay simple. Use when implementing a feature, fixing a bug, refactoring, or adding or cleaning up comments in any language.
 ---
 
 # Build
@@ -39,14 +39,17 @@ Ask before adding a dependency, changing a public interface, or changing stored 
 
 ## 5. Comments
 
-Write one only for a reason the code cannot show: a constraint, a surprising choice, a trap.
+Before writing the first comment or doc, follow [comments.md](comments.md):
+
+- **Existing repo**: run its script to see when, where and how this team comments, then match it. This comes before your own taste and the defaults.
+- **New project**: few comments, each for a reason the code cannot show: a constraint, a surprising choice, a trap.
 
 ```python
 # The API counts from 1 and returns page 1 again for page 0.
 page = max(page, 1)
 ```
 
-Leave out what the next line does, who asked for it, what it used to be, issue numbers and file references. Link a source only when the reader would otherwise get something wrong, such as a workaround for a known bug that can be removed once it is fixed.
+- **Before finishing**: run it again with `--diff` and reread every comment you added, changed or removed.
 
 ## 6. Tests
 

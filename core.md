@@ -13,7 +13,7 @@ Two things are never traded away: evidence that the change works, and honesty ab
 
 ## Before changing a repo
 
-- No current profile for this repo: run `masivo-learn` first.
+- No current profile for this repo: run `masivo-learn` first. Skip it for the user's own new project.
 - The repo bans AI contributions: stop and tell the user. Do not look for a way around it.
 - More than one purpose, or more than a reviewer can read in one sitting: run `masivo-plan`.
 
@@ -23,7 +23,8 @@ Two things are never traded away: evidence that the change works, and honesty ab
 - Read the nearest similar code and match it.
 - Use the simplest design that handles the known cases. A pattern needs a problem that exists today.
 - Handle errors where something useful can be done about them. Never hide one.
-- Comments explain a reason the code cannot show. No issue numbers, file references, change history or author notes, unless a reader would get something wrong without them.
+- Before writing a comment or doc, check how this repo does it and match when, where, how often and in what words. `masivo-build` has the way to measure it.
+- Where the repo shows no habit: few comments, each for a reason the code cannot show. No issue numbers, file references, change history or author notes, unless a reader would get something wrong without them.
 - No new dependency without asking.
 
 ## Before saying it is done

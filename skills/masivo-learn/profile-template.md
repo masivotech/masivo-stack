@@ -24,6 +24,11 @@ Checked: <date>. PRs read: <n merged>, <n closed>. Not checked: <what and why, o
 - Must include: <tests, changelog, docs>
 - Description: <template sections, tone, length>
 
+## Comments in the code
+
+- When and where: <how often, for what, above or beside the line, which items have docs>
+- Wording: <capitals, periods, first word of docs, sections, markers, links> "<a real example>" <file>
+
 ## What maintainers ask for
 
 - <Do this.> <links>

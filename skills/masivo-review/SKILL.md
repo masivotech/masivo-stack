@@ -86,4 +86,6 @@ Not checked: <what, and why>
 - No findings is a valid result. The table shows why it can be trusted.
 - New commits make the evidence old. Rerun what they touch, and the main path, before confirming a verdict.
 
+Comments in the change: wrong or outdated ones are findings. For style, compare with the repo using the script in `masivo-build` and its `--diff` option; mention a mismatch only as "nit:".
+
 To post it, turn the findings into comments with `masivo-write` and let the user approve them.
