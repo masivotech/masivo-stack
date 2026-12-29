@@ -14,6 +14,7 @@ The idea is simple: learn how a project works before touching it, make small cha
 | `masivo-verify` | Runs the real thing before and after, compares screenshots, tries the edge cases |
 | `masivo-review` | Reviews by running the change and comparing it with the requirements; stops if it cannot run |
 | `masivo-write` | Commit and PR summaries, comments and replies in plain language, in the repo's own style |
+| `masivo-improve` | Notes where these skills fell short, and proposes a fix here if you agree |
 | `masivo-diagram` | Mermaid and D2 diagrams, checked for crossing lines |
 
 ```mermaid
@@ -44,7 +45,7 @@ Dotted: goes back when something is wrong. `masivo-diagram` is used by any step 
 
 2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. It is short because it is loaded every time.
 
-`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The comment check in `masivo-build` needs Python 3.9 or newer. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
+`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The comment check in `masivo-build` needs Python 3.9 or newer. The privacy scan in `masivo-improve` needs Python too. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
 
 ## Use
 
@@ -59,6 +60,12 @@ Repo profiles are kept in `~/.masivo-stack/repos/`, outside your projects, so th
 - **It is honest about AI.** It stops where a project bans AI contributions, discloses where that is required, and never denies it.
 - **The repo wins.** Project rules replace the defaults here.
 - **No approval is guaranteed.** A profile tells you the rules and habits of a project. In our own test it did not help predict which PRs get merged.
+
+## How it improves
+
+When you correct the agent, or a rule fails, `masivo-improve` keeps a short note in `~/.masivo-stack/` on your computer. A habit of one repo goes to that repo's profile, and your own taste goes to your preferences. A fault in the skills becomes an issue or PR here, but only after it was reproduced or happened twice, a scan for private details, and your yes to the exact text. Nothing is sent in the background.
+
+It depends on the agent noticing, so it will miss some. You can also say "improve the skills" yourself. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Changing it
 

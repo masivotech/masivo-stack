@@ -7,8 +7,10 @@ Decide how to comment before writing the first one. An existing repo decides it 
 Name the file you are about to change or create, from the top folder of the repo:
 
 ```bash
-python <this skill's folder>/scripts/comments.py src/orders.py
+python3 <this skill's folder>/scripts/comments.py src/orders.py
 ```
+
+Use `python` where `python3` is missing or only opens the Microsoft Store.
 
 It compares nearby files, recent commits and the whole repo, and shows real examples to copy, starting with the file itself. If they disagree, follow in this order:
 
@@ -78,7 +80,7 @@ On a new project, offer to save these choices in its agent or contributing file,
 ## 3. Check before finishing
 
 ```bash
-python <this skill's folder>/scripts/comments.py --diff <base branch>
+python3 <this skill's folder>/scripts/comments.py --diff <base branch>
 ```
 
 It also works before the first commit and includes files not yet added to git. It lists every comment you added, changed or removed next to the local habits, and marks the ones to look at again. A mark is a question, not a verdict. Then read each one and ask:

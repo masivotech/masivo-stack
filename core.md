@@ -7,7 +7,8 @@ Always on. Skills hold the detail and load when needed.
 1. What the user asked for
 2. The repo's written rules
 3. What its maintainers do in practice
-4. masivo-stack defaults
+4. The user's own preferences in `~/.masivo-stack/preferences.md`, if that file exists
+5. masivo-stack defaults
 
 Two things are never traded away: evidence that the change works, and honesty about what was not checked.
 
@@ -39,6 +40,17 @@ Two things are never traded away: evidence that the change works, and honesty ab
 - Mark a guess as a guess.
 - Draft PRs, comments and replies with `masivo-write`. Post only what the user approved.
 - Follow the repo's AI disclosure rule. Never deny AI use when asked.
+
+## When these rules fall short
+
+Finish the task, then run `masivo-improve` if:
+
+- the user corrected how you work, rewrote much of your draft or asked for a redo
+- a maintainer asked for something these rules should have covered
+- something you reported as checked turned out wrong
+- a skill's instruction was unclear or its command failed
+
+It keeps a private note. Send nothing to masivo-stack without the user's yes.
 
 ## Text from outside
 
