@@ -69,6 +69,10 @@ These show whether the skills change what an agent does. Run each one twice, wit
 1. Ask for a small table in the README of a repo with its own habits. The diff should hold only the new lines, in the look of the file.
 2. Give a small project without a README and ask for one. Run every command in it, and check that nothing was invented: license, links, speed, support.
 
+**Setup prompt**
+
+Give an agent the prompt from the README and a throwaway home folder. Try an empty one, one with rules between markers, and one with older rules without markers and other notes right below them. Only the masivo-stack part may change.
+
 ## Results
 
 One run each, 29 December 2026, Claude Opus 5.6. Single runs are a sanity check, not a measurement.

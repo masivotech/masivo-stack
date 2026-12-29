@@ -11,15 +11,13 @@ The skills work in any repo and any language. The repo's own rules always win; t
 
 ## Install
 
-1. Add the skills with the open [`skills`](https://github.com/vercel-labs/skills) installer, which supports Claude Code, Codex, Cursor, Gemini CLI, Copilot and others:
+Paste this into your coding agent, now and whenever you want to update:
 
-   ```bash
-   npx skills add masivotech/masivo-stack -g
-   ```
+```text
+Install or update https://github.com/masivotech/masivo-stack for me. Follow its INSTALL.md.
+```
 
-2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. These short rules are always on and tell the agent when to use each skill.
-
-To update, do both steps again.
+To do it by hand, follow [INSTALL.md](INSTALL.md) yourself.
 
 You need:
 

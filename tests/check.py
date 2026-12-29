@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CORE_MAX_LINES = 60
+CORE_MAX_LINES = 62
 SKILL_MAX_WORDS = 900
 FILLER = re.compile(
     r"\b(robust|seamless|comprehensive|leverage|crucial|delve|cutting-edge|game-changer)\b", re.I
@@ -89,8 +89,11 @@ def main():
         if any(part.startswith(".") for part in path.relative_to(ROOT).parts):
             continue
         results[path.relative_to(ROOT).as_posix()] = check_text(path)
-    if len((ROOT / "core.md").read_text(encoding="utf-8").splitlines()) > CORE_MAX_LINES:
+    core = (ROOT / "core.md").read_text(encoding="utf-8").splitlines()
+    if len(core) > CORE_MAX_LINES:
         results["core.md"].append(f"over {CORE_MAX_LINES} lines")
+    if core[0] != "<!-- masivo-stack:start -->" or core[-1] != "<!-- masivo-stack:end -->":
+        results["core.md"].append("must start and end with its markers, setup and updates need them")
 
     failed = {name: found for name, found in results.items() if found}
     for name, found in failed.items():

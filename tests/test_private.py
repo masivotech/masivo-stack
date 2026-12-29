@@ -55,9 +55,11 @@ class Scan(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                 self.assertIn(reason, result.stdout)
 
-    def test_secrets_are_not_repeated_in_full(self):
+    def test_secrets_are_not_repeated(self):
         secret = "ghp_" + "a1B2" * 9
-        self.assertNotIn(secret, self.scan(secret).stdout)
+        shown = self.scan(secret).stdout
+        self.assertIn("secret", shown)
+        self.assertNotIn(secret[:6], shown)
 
     def test_extra_words(self):
         self.assertEqual(self.scan("Built for Initech").returncode, 0)

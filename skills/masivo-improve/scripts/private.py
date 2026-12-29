@@ -72,7 +72,7 @@ def scan(text, names):
                     continue
                 if kind == "link" and SAFE_LINK.match(value) or kind == "email address" and SAFE_EMAIL.search(value):
                     continue
-                shown = value[:6] + "..." if kind in ("secret", "long random value") else value
+                shown = "(hidden)" if kind in ("secret", "long random value") else value
                 found.append((number, kind, shown))
         for name, why in names.items():
             if re.search(rf"(?<![A-Za-z0-9]){re.escape(name)}(?![A-Za-z0-9])", line, re.I):

@@ -86,13 +86,13 @@ Fixed there: tell the user to update, and drop the note. Already reported: offer
 
 Replace the user's code with a small made-up example that fails the same way. If it cannot be explained without private details, do not send it.
 
-Scan the draft and any new files, from the user's repo so it knows which names to look for. Add other private words, such as a client name. Use `python` where `python3` is missing:
+Scan the draft and any new files, from the user's repo so it knows the names. Add other private words, such as a client name. Use `python` where `python3` is missing or only opens the Microsoft Store:
 
 ```bash
 python3 <this skill's folder>/scripts/private.py ~/.masivo-stack/draft.md --word "client name"
 ```
 
-Remove everything it finds, then read the text once more yourself.
+Remove what it finds, then read it once more yourself.
 
 ## 5. Ask, then send
 
