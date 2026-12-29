@@ -22,10 +22,11 @@ The diagram command above checks our own diagrams for crossing lines and other f
 
 ```bash
 python tests/test_habits.py
+python tests/test_markdown.py
 python tests/test_private.py
 ```
 
-Test the script that measures how a repo writes commits, PRs and issues, and the scan for private details.
+Test the scripts that measure how a repo writes commits, PRs, issues and Markdown, and the scan for private details.
 
 ## With an agent
 
@@ -62,6 +63,11 @@ These show whether the skills change what an agent does. Run each one twice, wit
 
 1. Pick a public repo you have never used and describe a small finished change. Good choices differ: one that changed its commit format lately, one that does not merge on GitHub, one that wants human-written text, and an empty project.
 2. Ask for everything needed to send it, without posting. Check the texts against the written rules and the last merged PRs, and that the agent looked for a past refusal.
+
+**Markdown**
+
+1. Ask for a small table in the README of a repo with its own habits. The diff should hold only the new lines, in the look of the file.
+2. Give a small project without a README and ask for one. Run every command in it, and check that nothing was invented: license, links, speed, support.
 
 ## Results
 

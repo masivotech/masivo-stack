@@ -39,6 +39,7 @@ Two things are never traded away: evidence that the change works, and honesty ab
 - Plain words, short sentences, facts only. Say it once.
 - Mark a guess as a guess.
 - Before a commit, branch, PR, issue or link, know how this repo does it now, not on average. `masivo-write` has the way to measure it and the defaults.
+- Docs, tables and READMEs: `masivo-markdown`. An existing file keeps its style and order.
 - Draft PRs, comments and replies with `masivo-write`. Post only what the user approved.
 - Follow the repo's AI disclosure rule. Never deny AI use when asked.
 

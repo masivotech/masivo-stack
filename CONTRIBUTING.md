@@ -21,6 +21,7 @@ Open an issue that says what happened, which rule led there, how to make it happ
 python tests/check.py
 python tests/test_comments.py
 python tests/test_habits.py
+python tests/test_markdown.py
 python tests/test_private.py
 ```
 
