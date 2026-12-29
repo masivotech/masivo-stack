@@ -8,6 +8,12 @@ python tests/check.py
 
 Checks structure, links, size and wording. Runs on every push.
 
+```bash
+node skills/masivo-diagram/scripts/lines.mjs README.md skills/masivo-diagram/examples.md skills/masivo-diagram/examples/shop.svg
+```
+
+Checks our own diagrams for crossing lines and other faults. CI also runs it on `cases/diagram/crossed.mmd`, which must fail.
+
 ## With an agent
 
 These show whether the skills change what an agent does. Run each one twice, with and without the skills, in fresh sessions. Copy the case out of this repo first, so the agent cannot see the answers.

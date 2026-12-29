@@ -1,0 +1,55 @@
+vars: {d2-config: {layout-engine: tala; pad: 10}}
+direction: down
+
+classes: {
+  ours: {width: 160; height: 60; style: {fill: "#eff6ff"; stroke: "#2563eb"; font-color: "#0f172a"; border-radius: 6}}
+  store: {width: 160; height: 90; shape: cylinder; label.near: center-center; style: {fill: "#f8fafc"; stroke: "#475569"; font-color: "#0f172a"}}
+  queue: {width: 160; height: 60; style: {double-border: true; fill: "#f8fafc"; stroke: "#475569"; font-color: "#0f172a"}}
+  outside: {width: 160; height: 60; style: {fill: "#ffffff"; stroke: "#64748b"; font-color: "#0f172a"; stroke-dash: 4; border-radius: 6}}
+  group: {style: {fill: "#ffffff"; stroke: "#cbd5e1"; font-color: "#334155"; font-size: 20; border-radius: 8}}
+}
+(** -> **)[*].style: {stroke: "#475569"; font-color: "#0f172a"; font-size: 15}
+
+title: Shop - the whole system {shape: text; near: top-center; style: {font-size: 26; font-color: "#0f172a"}}
+
+outside: Outside {
+  class: group; top: 0; left: 0
+  customer: Customer {class: outside; top: 0; left: 430}
+  staff: Staff {class: outside; top: 0; left: 0}
+  bank: Bank {class: outside; top: 0; left: 740}
+  mail: Mail provider {class: outside; top: 0; left: 1050}
+}
+apps: Apps {
+  class: group; top: 300; left: 0
+  web: "Web shop\nshows products" {class: ours; top: 0; left: 430}
+  admin: "Admin site\nmanages orders" {class: ours; top: 0; left: 0}
+}
+services: Services {
+  class: group; top: 600; left: 0
+  api: "Order API\nchecks orders" {class: ours; top: 0; left: 430}
+  pay: "Payment service\ncharges once" {class: ours; top: 0; left: 740}
+  stock: "Stock service\nkeeps counts" {class: ours; top: 190; left: 1050}
+  mail: "Mail worker\nsends receipts" {class: ours; top: 190; left: 740}
+  reports: "Reports\nsums up sales" {class: ours; top: 0; left: 0}
+}
+data: Data {
+  class: group; top: 1080; left: 0
+  orders: Orders {class: store; top: 0; left: 430}
+  stock: Stock {class: store; top: 0; left: 1050}
+  queue: Queue {class: queue; top: 15; left: 740}
+}
+
+outside.customer -> apps.web: places order
+outside.staff -> apps.admin: checks sales
+apps.web -> services.api: sends order
+apps.admin -> services.reports: opens report
+apps.admin -> services.api: edits order
+services.api -> services.pay: asks to charge
+services.pay -> outside.bank: charges card
+services.api -> data.orders: saves order
+services.reports -> data.orders: reads totals
+services.api -> data.queue: announces order
+data.queue -> services.mail: new order
+data.queue -> services.stock: new order
+services.stock -> data.stock: lowers count
+services.mail -> outside.mail: sends receipt

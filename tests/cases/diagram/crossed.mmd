@@ -1,0 +1,32 @@
+---
+config:
+  layout: dagre
+---
+flowchart LR
+  a["Mobile app"]
+  b["Admin site"]
+  g["Gateway"]
+  u["Users"]
+  o["Orders"]
+  p["Products"]
+  s["Search"]
+  r["Reports"]
+  d1["Main DB"]
+  d2["Search index"]
+  c["Cache"]
+  a -->|calls| g
+  b -->|calls| g
+  g -->|signs in| u
+  g -->|orders| o
+  g -->|browses| p
+  g -->|searches| s
+  b -->|opens report| r
+  u -->|reads users| d1
+  o -->|writes orders| d1
+  p -->|reads products| d1
+  s -->|queries| d2
+  p -->|updates index| d2
+  r -->|reads totals| d1
+  g -->|keeps sessions| c
+  p -->|keeps products| c
+  o -->|checks price| p

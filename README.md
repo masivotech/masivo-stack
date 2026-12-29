@@ -14,11 +14,13 @@ The idea is simple: learn how a project works before touching it, make small cha
 | `masivo-verify` | Runs the real thing before and after, compares screenshots, tries the edge cases |
 | `masivo-review` | Reviews by running the change and comparing it with the requirements; stops if it cannot run |
 | `masivo-write` | PR descriptions, comments and replies in plain language |
-| `masivo-diagram` | Readable Mermaid diagrams |
+| `masivo-diagram` | Mermaid and D2 diagrams, checked for crossing lines |
 
 ```mermaid
 ---
 title: How a change moves through masivo-stack
+config:
+  layout: elk
 ---
 flowchart LR
     learn["masivo-learn<br/>finds the repo's rules"] -->|profile| plan["masivo-plan<br/>cuts small tasks"]
@@ -42,7 +44,7 @@ Dotted: goes back when something is wrong. `masivo-diagram` is used by any step 
 
 2. Paste [core.md](core.md) into your agent's global instruction file, such as `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`. It is short because it is loaded every time.
 
-`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in.
+`masivo-learn` needs the [GitHub CLI](https://cli.github.com), signed in. The line checker in `masivo-diagram` needs Node and Chrome, Chromium or Edge.
 
 ## Use
 

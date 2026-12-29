@@ -8,3 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check.py
+      - name: Diagrams have clean lines
+        run: node skills/masivo-diagram/scripts/lines.mjs README.md skills/masivo-diagram/examples.md skills/masivo-diagram/examples/shop.svg
+      - name: The line checker still catches a bad diagram
+        run: |
+          status=0
+          output=$(node skills/masivo-diagram/scripts/lines.mjs tests/cases/diagram/crossed.mmd) || status=$?
+          echo "$output"
+          [ "$status" -eq 1 ] && grep -q crossing <<< "$output"
