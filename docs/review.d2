@@ -1,0 +1,46 @@
+vars: {
+  d2-config: {layout-engine: tala; pad: 28}
+  page: "#ffffff"
+  text: "#0f172a"
+  line: "#475569"
+  ours: "#e6f1fb"
+  ours-line: "#185fa5"
+  ours-text: "#0c447c"
+  you: "#faeeda"
+  you-line: "#854f0b"
+  you-text: "#633806"
+  outside: "#efefef"
+  outside-line: "#5e5e5e"
+  outside-text: "#444444"
+}
+direction: right
+style.fill: ${page}
+
+classes: {
+  step: {width: 195; height: 90; style: {fill: ${ours}; stroke: ${ours-line}; font-color: ${ours-text}; font-size: 19; border-radius: 6}}
+  you: {width: 195; height: 90; style: {fill: ${you}; stroke: ${you-line}; font-color: ${you-text}; font-size: 19; border-radius: 6}}
+  outside: {width: 195; height: 90; style: {fill: ${outside}; stroke: ${outside-line}; font-color: ${outside-text}; font-size: 19; stroke-dash: 4; border-radius: 6}}
+}
+(** -> **)[*].style: {stroke: ${line}; font-color: ${text}; font-size: 18}
+
+pr: "Their PR\ncode and issue" {class: outside; top: 0; left: 0}
+learn: "masivo-learn\nfinds repo rules" {class: step; top: 0; left: 300}
+list: "masivo-review\nlists what to prove" {class: step; top: 0; left: 600}
+verify: "masivo-verify\nruns old and new" {class: step; top: 0; left: 900}
+setup: "You\nadd the setup" {class: you; top: 0; left: 1210}
+
+review: "masivo-review\nproves findings" {class: step; top: 240; left: 900}
+write: "masivo-write\ndrafts comments" {class: step; top: 240; left: 600}
+approve: "You\napprove the text" {class: you; top: 240; left: 300}
+github: "GitHub\nreview is posted" {class: outside; top: 240; left: 0}
+
+pr -> learn: change
+learn -> list: profile
+list -> verify: checks
+verify -> setup: cannot run {style.stroke-dash: 4}
+setup -> verify: ready {style.stroke-dash: 4}
+verify -> review: results
+review -> write: findings
+write -> approve: draft
+approve -> github: your yes
+github -> pr: new commits {style.stroke-dash: 4}

@@ -19,9 +19,9 @@ Open an issue that says what happened, which rule led there, how to make it happ
 
 Add one file in `skills/masivo-build/stacks/` with commands and traps only, and link it from `skills/masivo-build/SKILL.md`. There are notes for TypeScript and JavaScript, Python, Rust, Kotlin, Java, C# and .NET, and C.
 
-## Change the README picture
+## Change the README pictures
 
-Edit `docs/flow.d2`. The dark colours are in `docs/flow-dark.d2`. Then make both images again:
+There are two: `docs/flow.d2` and `docs/review.d2`. The dark colours are in the matching `-dark.d2` file. After an edit, make both images again. For `flow`:
 
 ```bash
 npx -y @d2lang/d2 docs/flow.d2 docs/flow.svg

@@ -2,12 +2,27 @@
 
 Engineering rules and skills for coding agents: learn the repo, make small changes, prove they work, write like a person.
 
+The skills work in any repo and any language. The repo's own rules always win; the defaults here only fill the gaps.
+
+## How it works
+
+### Your own change
+
+Each step hands its result to the next. Problems found in review go back to the build step.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
   <img alt="A change moves from learn to plan, build, verify, review and write, then to GitHub after your yes. Review sends problems back to build. Diagram, markdown and improve are used at any step." src="docs/flow.svg">
 </picture>
 
-The skills work in any repo and any language. The repo's own rules always win; the defaults here only fill the gaps.
+### Someone else's PR
+
+The agent runs the change instead of writing it, and nothing is posted without your yes. The amber steps are yours.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/review-dark.svg">
+  <img alt="Their PR goes through learn, review and verify, which runs the old and new version. If it cannot run, you add the setup. Review then proves each finding, write drafts the comments, and the review is posted on GitHub after you approve the text. New commits start another round." src="docs/review.svg">
+</picture>
 
 ## Install
 

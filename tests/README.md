@@ -9,7 +9,7 @@ python tests/check.py
 Checks structure, links, size and wording. Runs on every push.
 
 ```bash
-node skills/masivo-diagram/scripts/lines.mjs docs/flow.svg docs/flow-dark.svg skills/masivo-diagram/examples.md skills/masivo-diagram/examples/shop.svg
+node skills/masivo-diagram/scripts/lines.mjs docs/flow.svg docs/flow-dark.svg docs/review.svg docs/review-dark.svg skills/masivo-diagram/examples.md skills/masivo-diagram/examples/shop.svg
 ```
 
 ```bash
