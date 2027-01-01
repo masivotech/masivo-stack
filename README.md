@@ -59,12 +59,14 @@ Ask in your own words. The agent picks the skill.
 ## What to expect
 
 - **No blind reviews.** If a change needs a phone, a VM or another system, the agent stops and asks you to set it up. It knows [Twin](https://github.com/ovitrif/twin) for phones and [Petard](https://github.com/guzino/petard) for debugging.
-- **You approve what goes public.** Skills draft commits, PRs and comments. They do not post without your yes.
+- **You approve what goes public.** Skills draft commits, PRs and comments. They do not post without your yes. To run a review bot, you can allow one kind of post in one repo ahead of time. Merging stays with you.
 - **Honest about AI.** The agent stops where a project bans AI contributions, says so where that is required, and never denies it.
 - **Notes stay with you.** Repo profiles, preferences and lessons are kept in `~/.masivo-stack/` on your computer, never in a PR. Nothing is sent in the background.
 - **No promise of approval.** A profile tells you a project's rules and habits. In our own test it did not help predict which PRs get merged.
 
 ## Help
+
+See what changed in [CHANGELOG.md](CHANGELOG.md).
 
 Something went wrong or is missing: [open an issue](https://github.com/masivotech/masivo-stack/issues). To change a rule or add a language, read [CONTRIBUTING.md](CONTRIBUTING.md).
 

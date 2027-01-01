@@ -14,6 +14,7 @@ Open an issue that says what happened, which rule led there, how to make it happ
 - Say who the change could be wrong for.
 - Taste, and habits of one repo, stay out. They belong in the local preferences or the repo profile.
 - Shorten or replace before adding. Rules that no longer help should go.
+- Keep a skill's description under 200 characters and say when to use it. Some agents cut longer ones off.
 
 ## Add a language
 
@@ -49,4 +50,14 @@ GitHub also checks every skill against the [Agent Skills specification](https://
 pipx run --spec skills-ref==0.1.1 agentskills validate skills/masivo-write
 ```
 
+Add a line for users under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) if the change affects them.
+
 Maintainers decide what gets merged. Nothing is merged automatically.
+
+## Release
+
+For maintainers. Versions follow [Semantic Versioning](https://semver.org): a new skill or behaviour raises the middle number, a fix or wording the last one.
+
+1. In `CHANGELOG.md`, give the `Unreleased` section the version and the date, and add an empty `Unreleased` above it.
+2. Commit it, and wait for the checks to pass on `main`.
+3. Tag that commit `v<version>`, and make a GitHub release with that section as its text.

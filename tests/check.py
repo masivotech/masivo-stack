@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CORE_MAX_LINES = 62
 SKILL_MAX_WORDS = 900
+# Some agents cut longer ones off, and the end says when to use the skill.
+DESCRIPTION_MAX = 200
 FILLER = re.compile(
     r"\b(robust|seamless|comprehensive|leverage|crucial|delve|cutting-edge|game-changer)\b", re.I
 )
@@ -34,8 +36,8 @@ def check_skill(folder):
     if meta.get("name") != folder.name:
         problems.append("name does not match the folder")
     description = meta.get("description", "")
-    if not 40 <= len(description) <= 1024:
-        problems.append("description must be 40 to 1024 characters")
+    if not 40 <= len(description) <= DESCRIPTION_MAX:
+        problems.append(f"description must be 40 to {DESCRIPTION_MAX} characters, it has {len(description)}")
     if "Use " not in description:
         problems.append("description does not say when to use it")
     # Some parsers read an unquoted colon and space as a nested key.

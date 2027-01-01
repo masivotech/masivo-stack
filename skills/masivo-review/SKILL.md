@@ -1,6 +1,6 @@
 ---
 name: masivo-review
-description: Review a PR, branch or local diff by running it, comparing what happens with the requirements and design, and proving each finding. Stops and asks for a setup when the change cannot be run. Use when asked to review changes, and on your own change before opening a PR.
+description: Review a PR, branch or diff by running it and proving each finding. Use when asked to review or judge changes, for another round after new commits, and before opening your own PR.
 license: MIT
 ---
 
@@ -39,7 +39,7 @@ If the user decides to go on without it, give them notes titled "Not verified, f
 
 ## 4. Check it live
 
-Follow `masivo-verify`: same steps on the old and new version, screenshots compared with the design, edge cases tried. Fill in one row per requirement:
+Follow `masivo-verify`: same steps on the old and new version, screenshots compared with the design, edge cases tried. Keep one row per requirement in your own notes:
 
 | # | Requirement | What was done | What happened | Evidence | Result |
 |---|---|---|---|---|---|
@@ -74,19 +74,20 @@ Leave out personal taste. Put older problems in one separate line.
 **Verdict**: <approve | changes needed | question first>. <one sentence why>
 Ran: commit <hash> on <system, device, browser>
 
-<requirements table>
-
 1. **Blocking** `path:line` <what goes wrong, and when>
    Shown by: <steps, result, screenshot>
-   Fix: <smallest change that works>
+   Fix: <smallest change that works, in words or a few lines>
 
+Passed: <each requirement that held and the check that showed it, in a few words>
 Not checked: <what, and why>
 ```
 
+Say each problem once. Show the full table only when the user asks for it.
+
 - **Approve** only if every row passes. A row blocked by a missing setup means no verdict yet. A row blocked by a bug you have shown does not stop you from asking for changes.
-- No findings is a valid result. The table shows why it can be trusted.
-- New commits make the evidence old. Rerun what they touch, and the main path, before confirming a verdict.
+- No findings is a valid result. The passed checks show why it can be trusted.
+- New commits make the evidence old. Rerun what they touch, and the main path, before confirming a verdict. Look at the head again before you report: if it moved while you worked, give the results for the commit you ran, and no verdict.
 
 Comments in the change: wrong or outdated ones are findings. For style, compare with the repo using the script in `masivo-build` and its `--diff` option; mention a mismatch only as "nit:".
 
-To post it, turn the findings into comments with `masivo-write` and let the user approve them.
+To post it, turn the findings into comments with `masivo-write`. Its rules on approval apply.

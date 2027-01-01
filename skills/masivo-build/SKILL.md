@@ -1,6 +1,6 @@
 ---
 name: masivo-build
-description: Write or change production code, comments and docstrings so they fit the repo and stay simple. Use when implementing a feature, fixing a bug, refactoring, or adding or cleaning up comments in any language.
+description: Write or change code, comments and docstrings so they fit the repo and stay simple. Use when implementing a feature, fixing a bug, refactoring or cleaning up comments.
 license: MIT
 compatibility: The comment script needs Python 3.9+ and git
 ---

@@ -1,6 +1,6 @@
 ---
 name: masivo-improve
-description: Learn from a task where the masivo skills or rules fell short, keep a private note, and propose a fix to masivo-stack with the user's approval. Use when the user corrects the agent, rewrites its draft or asks for a redo, when a maintainer asks for something the rules should have covered, when a skill's instruction or command fails, or when asked to improve the skills.
+description: Fix or report a fault in the masivo skills. Use when the user corrects the agent or asks for a redo, when a skill's rule or command fails, or when asked to improve the skills.
 license: MIT
 compatibility: Needs Python 3.9+, and the GitHub CLI, signed in, to check for and send reports
 ---

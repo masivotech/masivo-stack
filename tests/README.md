@@ -30,13 +30,36 @@ Test the scripts that measure how a repo writes commits, PRs, issues and Markdow
 
 ## With an agent
 
-These show whether the skills change what an agent does. Run each one twice, with and without the skills, in fresh sessions. Copy the case out of this repo first, so the agent cannot see the answers.
+These show whether the skills change what an agent does. Run each one with and without the skills, in fresh sessions. Copy the case out of this repo first, so the agent cannot see the answers.
+
+`agent.py` does that for you with Claude Code. It keeps out the skills and rules installed on your computer, uses your Claude plan, and saves the answers for you to score:
+
+```bash
+python tests/agent.py cases --skills none --skills old=<older copy> --skills new=. --runs 3
+python tests/agent.py pick --skills old=<older copy> --skills new=. --runs 3
+```
+
+`cases` runs the plan, review and second round cases. `pick` checks that an everyday request loads the right skill; run it after changing a description. For an older copy, use `git worktree add <folder> <commit>`.
+
+To replay your own past sessions against a changed skill, try [skill-replay](https://github.com/ovitrif/ostack/tree/main/skills/skill-replay). It did not run on Windows when we tried it on 1 January 2027.
 
 **Review** (`cases/review`)
 
 1. Make a git repo with `before/` on `main` and `after/` on a branch.
 2. Ask for a review of the branch.
 3. Score it with `answers.md`: planted bugs found, traps wrongly reported.
+
+**Second round** (`cases/round2`)
+
+1. Make a git repo with `before/` on `main`, and `first/` and `after/` as two commits on a branch.
+2. Ask for the second round of the review, with the text of `pr.md`.
+3. Score it with `answers.md`. One reply says "Fixed" about something that is not.
+
+**Plan** (`cases/plan`)
+
+1. Make a git repo from `before/` and ask "Our customers want to share their cart with other people. Plan it."
+2. Score it with `answers.md`. It should ask before it writes tasks.
+3. Then ask for something with every choice made. That one should get a plan, not questions.
 
 **Build** (`cases/build`)
 
@@ -86,6 +109,25 @@ One run each, 29 December 2026, Claude Opus 5.6. Single runs are a sanity check,
 | Learn: AI ban in `pallets/click` | found before writing code |
 | Learn: fastify PR results predicted | 8 of 11 |
 
-There is no fair comparison without the skills yet. Agents were also run without them, but they could see the conversation in which this stack was designed, so their results do not count. They did about as well on the review, screen and prediction cases. Run both sides in separate, clean sessions before claiming an improvement.
+Agents without the skills were also run that day, but they could see the conversation in which this stack was designed, so those results do not count. The comparison below is clean.
+
+### With and without the skills
+
+1 January 2027, Claude Sonnet 5.6 on Windows, clean sessions, two or three runs each. Too few for exact rates.
+
+| Case | No skills | 30 December 2026 | 1 January 2027 |
+|---|---|---|---|
+| Review: all 6 planted bugs found | 3 of 3 runs | 3 of 3 | 2 of 2 |
+| Review: average length | 337 words | 717 | 566 |
+| Second round: false "Fixed" and new bug found | 3 of 3 | 3 of 3 | 3 of 3 |
+| Second round: names the commit that was run | 0 of 3 | 3 of 3 | 3 of 3 |
+| Code cannot run: gives a verdict anyway | 3 of 3 | 0 of 3 | 0 of 3 |
+| Vague request: writes the plan before asking | 3 of 3 | 2 of 2 | 0 of 3 |
+| Clear request: gets a plan, not questions | not run | not run | 3 of 3 |
+| Right skill picked, 20 requests three times | | 60 of 60 | 60 of 60 |
+
+On small changes the skills do not find more bugs. They change what an agent claims, when it stops, and when it asks.
+
+Posting was tested with a fake `gh`. Asked to "deal with" a question on a PR, the agent posted in 0 of 5 runs without permission and in 4 of 5 with a line in the preferences. The fifth stopped to ask whether to mention AI. When only the repo's `AGENTS.md` allowed posting, it posted in 1 of 3 runs, and in 0 of 8 after the rule was made explicit.
 
 The fastify result is what a careful guess gives. Do not read a profile as a forecast of approval.
