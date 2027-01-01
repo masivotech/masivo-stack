@@ -23,6 +23,7 @@ The diagram command above checks our own diagrams for crossing lines and other f
 ```bash
 python tests/test_habits.py
 python tests/test_markdown.py
+python tests/test_replay.py
 python tests/test_private.py
 ```
 
@@ -41,7 +42,25 @@ python tests/agent.py pick --skills old=<older copy> --skills new=. --runs 3
 
 `cases` runs the plan, review and second round cases. `pick` checks that an everyday request loads the right skill; run it after changing a description. For an older copy, use `git worktree add <folder> <commit>`.
 
-To replay your own past sessions against a changed skill, try [skill-replay](https://github.com/ovitrif/ostack/tree/main/skills/skill-replay). It did not run on Windows when we tried it on 1 January 2027.
+### Replay your own past requests
+
+Made-up cases only show the problems we thought of. `replay.py` takes something you once asked Claude Code in a git project, and asks it again with other versions of the skills:
+
+```bash
+python tests/replay.py list --project shop --corrected
+python tests/replay.py show 1a2b3c4d
+python tests/replay.py run 1a2b3c4d --skills old=<older copy> --skills new=.
+```
+
+- **Requests you corrected.** These are the most useful ones, because your next message says what the answer should have been. `--corrected` lists them among the newest 30, or as many as `--limit` says. Claude reads those requests to decide, so some are missed and some do not belong. Without the option, `list` sends nothing.
+- **What you said next** is in `show`, and above each saved answer. The agent does not get it.
+- **A separate copy.** Each run starts from the commit your project was on at that moment. Later commits are left out, because they can hold the answer. `show` names known edits that were not committed yet and are therefore missing. Files changed by a command are not noticed.
+- **No logins.** The copy has no remotes, and the agent gets no GitHub login, git passwords or connectors.
+- **No commands.** The agent can only read and edit files in the copy, without the web or helper agents. Requests that need more, such as a review, cannot be replayed well.
+- **Follow-ups**, such as "go ahead", need `--talk 3` to add the last three requests and answers.
+- **Private.** The answers hold your text and code, so they are saved outside this repo. The request and the code it reads go to Claude again and use your plan.
+
+Your next message is a hint, not an answer sheet, so compare the answers yourself. Use several runs, because two runs with the same skills also differ.
 
 **Review** (`cases/review`)
 

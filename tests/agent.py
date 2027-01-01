@@ -12,7 +12,6 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -75,14 +74,23 @@ def make_repo(case, folder, skills):
         shutil.copy(skills / "core.md", folder / "CLAUDE.md")
 
 
+def no_logins(home):
+    """The agent works on copies, so nothing it does may reach GitHub as the user."""
+    return {**os.environ, "HOME": home, "PYTHONUTF8": "1",
+            "GH_TOKEN": "none", "GITHUB_TOKEN": "none", "GH_CONFIG_DIR": home,
+            "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0",
+            "GIT_SSH_COMMAND": "false", "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com",
+            "GIT_COMMITTER_NAME": "dev", "GIT_COMMITTER_EMAIL": "dev@example.com"}
+
+
 def ask(folder, prompt, model, *options):
     # Keep out the skills and the personal rules installed on this computer.
     own_rules = json.dumps({"claudeMdExcludes": ["**/.claude/CLAUDE.md"]})
-    command = ["claude", "-p", prompt, "--model", model, "--setting-sources", "project", "--settings", own_rules,
-               "--no-session-persistence", "--output-format", "stream-json", "--verbose", *options]
-    env = {**os.environ, "GH_TOKEN": "none", "HOME": str(folder.parent), "PYTHONUTF8": "1"}
-    run = subprocess.run(command, cwd=folder, env=env, stdin=subprocess.DEVNULL,
-                         capture_output=True, text=True, encoding="utf-8", timeout=1200)
+    command = ["claude", "-p", "--model", model, "--setting-sources", "project", "--settings", own_rules,
+               "--strict-mcp-config", "--no-session-persistence", "--output-format", "stream-json", "--verbose", *options]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
+        run = subprocess.run(command, cwd=folder, env=no_logins(home), input=prompt, capture_output=True, text=True,
+                             encoding="utf-8", timeout=1200)
     used, answer = [], None
     for line in run.stdout.splitlines():
         try:
@@ -95,7 +103,10 @@ def ask(folder, prompt, model, *options):
         if event.get("type") == "result":
             answer = event
     if answer is None:
-        sys.exit(f"Claude gave no result: {(run.stderr or run.stdout)[-300:]}")
+        raise RuntimeError(f"Claude gave no result: {(run.stderr or run.stdout)[-300:]}")
+    # A refusal or a used-up plan also comes as a result. It must not count as an answer.
+    if answer.get("is_error") and answer.get("subtype") == "success":
+        raise RuntimeError(f"Claude gave no answer: {answer.get('result', '')[:200]}")
     return [name.removeprefix("masivo-") for name in used], answer.get("result") or ""
 
 
@@ -125,22 +136,33 @@ def case(job):
     return f"{saved}  skills: {', '.join(used) or 'none'}"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("what", choices=["pick", "cases"])
-    parser.add_argument("--skills", action="append", required=True, help="none, or name=<masivo-stack folder>")
-    parser.add_argument("--case", action="append", choices=sorted(TASKS))
+def add_options(parser):
+    parser.add_argument("--skills", action="append", default=[], help="none, or name=<masivo-stack folder>")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--model", default="claude-sonnet-5-6")
     parser.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "masivo-agent-tests")
-    args = parser.parse_args()
+
+
+def read_versions(parser, args):
     versions = []
     for value in args.skills:
         label, _, folder = value.partition("=")
         if label != "none" and not (Path(folder) / "core.md").is_file():
             parser.error(f"{value}: write none, or name=<folder that holds core.md and skills>")
         versions.append((label, Path(folder).resolve() if folder else None))
+    if not versions:
+        parser.error("say which versions to compare, such as --skills none --skills new=.")
     args.out.mkdir(parents=True, exist_ok=True)
+    return versions
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("what", choices=["pick", "cases"])
+    parser.add_argument("--case", action="append", choices=sorted(TASKS))
+    add_options(parser)
+    args = parser.parse_args()
+    versions = read_versions(parser, args)
     runs = range(1, args.runs + 1)
     with ThreadPoolExecutor(6) as pool:
         if args.what == "cases":

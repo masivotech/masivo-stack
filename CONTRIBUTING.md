@@ -39,6 +39,7 @@ python tests/check.py
 python tests/test_comments.py
 python tests/test_habits.py
 python tests/test_markdown.py
+python tests/test_replay.py
 python tests/test_private.py
 ```
 

@@ -8,6 +8,7 @@ What changed for people who use masivo-stack. The format follows [Keep a Changel
 
 - `masivo-write`: you can allow a bot to post one kind of text in one repo without asking each time. Merging always needs your yes.
 - Tests that compare what an agent does without the skills, with an older copy and with a new one.
+- `tests/replay.py`: ask something from your own past sessions again, with an old and a new version of the skills. It can list the ones you had to correct.
 
 ### Changed
 
